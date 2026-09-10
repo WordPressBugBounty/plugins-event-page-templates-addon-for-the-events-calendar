@@ -5,7 +5,7 @@ Tags: the events calendar, event calendar, events, single page, page template
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.9.1
+Stable tag: 1.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -179,7 +179,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 1.9.1 | Sept 01 2026 =
+= 1.9.2 | Sept 10, 2026 =
+* Removed: Unused code and unnecessary files.
+
+= 1.9.1 | Sept 01, 2026 =
 * Improved: Code Improvements & Optimization.
 * Tested up to: The Events Calendar 6.17.3.1.
 

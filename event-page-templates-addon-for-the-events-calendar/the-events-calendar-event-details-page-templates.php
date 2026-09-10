@@ -3,7 +3,7 @@
 Plugin Name: Event Single Page Builder For The Events Calendar
 Plugin URI: https://eventscalendaraddons.com/plugin/event-single-page-builder-pro/?utm_source=epta_plugin&utm_medium=inside&utm_campaign=get_pro&utm_content=plugin_uri
 Description: <a href="http://wordpress.org/plugins/the-events-calendar/"><b>📅 The Events Calendar Addon</b></a> - Design The Event Calendar plugin event single page template with custom colors and fonts.
-Version: 1.9.1
+Version: 1.9.2
 Author:  Cool Plugins
 Author URI: https://coolplugins.net/?utm_source=epta_plugin&utm_medium=inside&utm_campaign=author_page&utm_content=plugins_list
 License:GPL2
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit();
 }
 if (!defined('EPTA_PLUGIN_CURRENT_VERSION')) {
-    define('EPTA_PLUGIN_CURRENT_VERSION', '1.9.1');
+    define('EPTA_PLUGIN_CURRENT_VERSION', '1.9.2');
 }
 define('EPTA_PLUGIN_FILE', __FILE__);
 define('EPTA_PLUGIN_URL', plugin_dir_url(EPTA_PLUGIN_FILE));
@@ -416,24 +416,6 @@ if (!class_exists('EventPageTemplatesAddon')) {
 
             return $links;
         }
-        /**
-         *  Function to create notice for promotion of Event Single Page Builder Pro
-         */
-        public function epta_pro_promotion_notice()
-        {
-            epta_create_admin_notice(
-                array(
-                    'id' => 'epta-review-box', // required and must be unique
-                    'slug' => 'epta', // required in case of review box
-                    'review' => true, // required and set to be true for review box
-                    'review_url' => esc_url('https://wordpress.org/support/plugin/event-page-templates-addon-for-the-events-calendar/reviews/#new-post'), // required
-                    'plugin_name' => 'Event Single Page Builder For The Event Calendar', // required
-                    'review_interval' => 0, // optional: this will display review notice
-                    // after 5 days from the installation_time
-                    // default is 3
-                )
-            );
-        }
         // custom links for add widgets in all plugins section
         public function epta_add_action_links($links)
         {
@@ -454,11 +436,7 @@ if (!class_exists('EventPageTemplatesAddon')) {
         {
 
             if (is_admin()) {
-                add_action('admin_init', array($this, 'epta_pro_promotion_notice'));
-                require EPTA_PLUGIN_DIR . '/admin/feedback-notice/class-admin-notice.php';
                 require_once EPTA_PLUGIN_DIR . 'admin/marketing/epta-marketing.php';
-
-                // require_once __DIR__ . '/admin/feedback/admin-feedback-form.php';
 
             }
 
@@ -775,7 +753,7 @@ if (!class_exists('EventPageTemplatesAddon')) {
         public function epta_cpfm_onboarding_init()
         {
             if (!class_exists('EPTA_Onboarding_Optin', false)) {
-                $optin = EPTA_PLUGIN_DIR . 'admin/feedback/class-epta-onboarding-optin.php';
+                $optin = EPTA_PLUGIN_DIR . 'admin/class-epta-onboarding-optin.php';
                 if (file_exists($optin)) {
                     require_once $optin;
                 }
