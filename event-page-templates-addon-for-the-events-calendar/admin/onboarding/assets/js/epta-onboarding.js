@@ -480,31 +480,36 @@ else document.addEventListener('DOMContentLoaded', window.__EPTA.applyUtm);
 
     function render() {
       var vals = getValues();
+      var currentOptions = root.querySelectorAll('[data-multiselect-option]');
       chips.innerHTML = '';
       vals.forEach(function (v) {
-        var opt = root.querySelector('[data-multiselect-option][data-value="' + v.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]');
-        var label = v;
-        if (opt) {
-          var labelEl = opt.querySelector('.epta-multiselect__label');
-          if (labelEl) label = labelEl.textContent;
+        var opt = null;
+        for (var i = 0; i < currentOptions.length; i++) {
+          if (currentOptions[i].dataset.value === v) {
+            opt = currentOptions[i];
+            break;
+          }
         }
+        if (!opt) return;
+        var labelEl = opt.querySelector('.epta-multiselect__label');
+        var label = labelEl ? labelEl.textContent : v;
         var chip = document.createElement('span');
         chip.className = 'epta-multiselect__chip';
         var text = document.createElement('span');
         text.textContent = label;
-        chip.appendChild(text);
         var rm = document.createElement('span');
         rm.className = 'epta-multiselect__chip-remove';
         rm.setAttribute('role', 'button');
         rm.setAttribute('tabindex', '0');
-        rm.setAttribute('data-multiselect-remove', v);
+        rm.dataset.multiselectRemove = v;
         rm.setAttribute('aria-label', 'Remove ' + label);
         rm.innerHTML = '<span class="dashicons dashicons-no-alt" aria-hidden="true"></span>';
+        chip.appendChild(text);
         chip.appendChild(rm);
         chips.appendChild(chip);
       });
       if (placeholder) placeholder.hidden = vals.length > 0;
-      root.querySelectorAll('[data-multiselect-option]').forEach(function (opt) {
+      currentOptions.forEach(function (opt) {
         opt.classList.toggle('is-selected', vals.indexOf(opt.dataset.value) >= 0);
       });
     }

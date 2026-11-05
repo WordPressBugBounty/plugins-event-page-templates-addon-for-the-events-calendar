@@ -535,9 +535,23 @@ class EPTA_Onboarding {
 
 		$out = array();
 		foreach ( $terms as $term ) {
-			$out[ $term->slug ] = $term->name;
+			$out[ $term->slug ] = $this->sanitize_category_option_label( $term->name );
 		}
 		return $out;
+	}
+
+	/**
+	 * Plain-text category/tag label for the onboarding multiselect.
+	 * Decodes entities first so encoded markup like &lt;img onerror=...&gt; cannot
+	 * survive esc_html() and later get executed via JS innerHTML.
+	 *
+	 * @param string $name Term name from get_terms().
+	 * @return string
+	 */
+	private function sanitize_category_option_label( $name ) {
+		$name = wp_specialchars_decode( (string) $name, ENT_QUOTES );
+		$name = wp_strip_all_tags( $name, true );
+		return sanitize_text_field( $name );
 	}
 
 	/**
@@ -585,7 +599,7 @@ class EPTA_Onboarding {
 
 		$out = array();
 		foreach ( $terms as $term ) {
-			$out[ $term->slug ] = $term->name;
+			$out[ $term->slug ] = $this->sanitize_category_option_label( $term->name );
 		}
 
 		return $out;
@@ -617,7 +631,7 @@ class EPTA_Onboarding {
 			if ( empty( $event->post_name ) ) {
 				continue;
 			}
-			$out[ $event->post_name ] = $event->post_title;
+			$out[ $event->post_name ] = $this->sanitize_category_option_label( $event->post_title );
 		}
 		return $out;
 	}
@@ -1051,8 +1065,8 @@ class EPTA_Onboarding {
 			if ( ! is_wp_error( $terms ) ) {
 				foreach ( $terms as $term ) {
 					$results[] = array(
-						'value' => $term->slug,
-						'label' => $term->name,
+						'value' => sanitize_title( $term->slug ),
+						'label' => $this->sanitize_category_option_label( $term->name ),
 					);
 				}
 			}
@@ -1060,7 +1074,7 @@ class EPTA_Onboarding {
 			$tag_options = $this->get_event_assigned_tag_options( 20, $query );
 			foreach ( $tag_options as $slug => $name ) {
 				$results[] = array(
-					'value' => $slug,
+					'value' => sanitize_title( $slug ),
 					'label' => $name,
 				);
 			}
@@ -1080,8 +1094,8 @@ class EPTA_Onboarding {
 					continue;
 				}
 				$results[] = array(
-					'value' => $post->post_name,
-					'label' => $post->post_title,
+					'value' => sanitize_title( $post->post_name ),
+					'label' => $this->sanitize_category_option_label( $post->post_title ),
 				);
 			}
 		}

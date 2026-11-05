@@ -5,7 +5,7 @@ Tags: the events calendar, event calendar, events, single page, page template
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.9.3
+Stable tag: 1.9.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -178,6 +178,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 1.9.4 | Nov 05, 2026 =
+* Improved: Updated the Event Loop Builder label and added Free and Pro tutorial videos to the Dashboard's Listing Method tab.
+* Fixed: Resolved the category payload issue during onboarding.
 
 = 1.9.3 | Sept 16, 2026 =
 * Improved: Dashboard Improvements. 
